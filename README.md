@@ -130,3 +130,11 @@ Tokens
 The words are a size (`2/2`, `*/*`), colours (`green and white`, `GW`, `colorless`), `artifact` / `legendary` / `enchantment` / `snow`, and abilities after `with` (`with flying and vigilance`, or quoted rules text: `with "Sacrifice this token: Draw a card."`; bare keywords like `white flying` work too). The Scryfall token of that name that has all of it is used (its real printings, so Archive/Vault art works). When Scryfall has no such token, one is **made from the words** (`3/3 green Elf Warrior with haste`): it is AI art only, and the official-art settings leave it alone. `| token: custom ...` skips the Scryfall search. The same words (any case) on two lines are one card with the copies added; other words are another card. A line with `| token:` is a token wherever it stands.
 
 Any token can also be edited by hand: in the Loupe, "Token details" has power, toughness, colour, type line and rules text, and shows the `| token:` words that mean the card as it is now (paste them in the list). Edits stay when the list is read again; "Put back as it was" undoes them; hanging a different official token on the card ends them.
+
+## License
+
+Proxy Forge's own code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): you may use, change and show it off for any noncommercial purpose. Selling it, or using it commercially, needs written permission from the copyright holder.
+
+**Bring your own.** The license covers Proxy Forge's code only. These are not included in this repository, are not covered by its license, and stay under their owners' terms: Wizards of the Coast's fonts (Beleren, MPlantin), card backs, card art, scans, names, text and trademarks; Scryfall's data and images; AI models (Anima is non-commercial) and LoRAs; and your own reference photos. You supply them yourself. The Mana icon font in `fonts/` keeps its own SIL Open Font License.
+
+Proxy Forge is unofficial fan software and is not affiliated with or endorsed by Wizards of the Coast.
