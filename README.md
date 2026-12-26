@@ -62,3 +62,11 @@ Sign-in (`studio_kit/web_auth.py`): at home (localhost) nothing is asked. A requ
 - The sign-in flow with a real Clerk session has not been tried end to end (only refusals of missing and forged tokens were checked), same as the studio's.
 - Planeswalker, saga and class layouts use the standard text box. Tokens are not drawn.
 - The studio's own `comfy.py` now has the LoRA stack and restyle pass proxy-forge needs; `loras.py` and `clerk_auth.py` are still duplicated in `studio-kit` (the studio could import them from there, a separate change).
+
+## License
+
+Proxy Forge's own code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): you may use, change and show it off for any noncommercial purpose. Selling it, or using it commercially, needs written permission from the copyright holder.
+
+**Bring your own.** The license covers Proxy Forge's code only. These are not included in this repository, are not covered by its license, and stay under their owners' terms: Wizards of the Coast's fonts (Beleren, MPlantin), card backs, card art, scans, names, text and trademarks; Scryfall's data and images; AI models (Anima is non-commercial) and LoRAs; and your own reference photos. You supply them yourself. The Mana icon font in `fonts/` keeps its own SIL Open Font License.
+
+Proxy Forge is unofficial fan software and is not affiliated with or endorsed by Wizards of the Coast.
