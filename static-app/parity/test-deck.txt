@@ -1,0 +1,34 @@
+// Proxy Forge parity deck: every list feature both apps read the same way.
+Commander
+1 Ezuri, Renegade Leader [Commander{top}]
+
+Deck
+4 Llanowar Elves
+4x Elvish Mystic (M15) 173
+2 Elvish Archdruid | art: a druid in a moonlit grove
+1 Elvish Archdruid | stamp: core
+1 Craterhoof Behemth
+1 Delver of Secrets // Insectile Aberration
+1 Fire // Ice
+1 Bonecrusher Giant
+1 Sol Ring *F*
+1 Command Tower (CMM) 420
+1 Lightning Bolt | stamp: A | art: a fork of red light
+2 Llanowar Elves
+18 Forest
+2 Snow-Covered Forest
+1 Thalia’s Lieutenant [Creature]
+SB: 1 Negate
+
+Tokens
+8 Elf Warrior | token: 1/1 green and white
+3 Beast | token: 4/4 green with trample
+1 Construct | token: 0/0 artifact custom
+2 Treasure
+
+Sideboard
+2 Choke
+1 Pithing Needle
+
+Maybeboard
+1 Glimpse of Nature

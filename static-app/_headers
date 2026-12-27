@@ -1,0 +1,6 @@
+# Served with the static assets by Cloudflare (no Worker script, so no requests are billed). The page calls only Scryfall's API and image hosts.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data: https://*.scryfall.io; connect-src 'self' https://api.scryfall.com https://*.scryfall.io; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

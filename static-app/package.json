@@ -1,0 +1,16 @@
+{
+  "name": "proxy-forge-static",
+  "private": true,
+  "description": "Proxy Forge as a static web app: the Python app's features rebuilt to run in the browser. No build step; tests only.",
+  "type": "module",
+  "scripts": {
+    "serve": "node serve.mjs",
+    "test": "playwright test",
+    "test:visual": "playwright test --project=visual",
+    "test:update-shots": "playwright test --project=visual --update-snapshots",
+    "parity:reference": "python parity/make_reference.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

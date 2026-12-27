@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15171A">
+<meta name="description" content="Paste a Magic deck list and print playtest proxies of the official card scans. Free, unofficial, runs in your browser.">
+<title>Proxy Forge</title>
+<link rel="preload" href="fonts/saira-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="js/theme-early.js"></script>
+</head>
+<body>
+<div id="toasts" aria-live="polite"></div>
+
+<div class="shell">
+  <nav class="rail" aria-label="Steps">
+    <div class="brand" title="Proxy Forge"><b>Proxy<br>Forge</b><em id="cur-deck"></em></div>
+    <div class="steps">
+      <button class="step on" data-view="deck"><i>01</i><span>Deck</span></button>
+      <button class="step" data-view="source"><i>02</i><span>Art</span></button>
+      <button class="step" data-view="gallery"><i>03</i><span>Gallery</span></button>
+      <button class="step" data-view="press"><i>04</i><span>Print</span></button>
+    </div>
+    <div class="rail-foot">
+      <div class="status" id="status" aria-live="polite"></div>
+      <button id="theme" class="ghost icon" title="Switch between the dark and light look" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 1. Deck -->
+    <section class="view" id="v-deck">
+      <header class="vhead split">
+        <div><p class="kicker" id="deck-kicker">Deck</p><h1>Paste a list.<br>Print proxies.</h1></div>
+      </header>
+      <div class="threshold">
+        <section class="well" id="well" aria-label="Deck list">
+          <label for="deck-name" class="lbl">Deck name</label>
+          <input id="deck-name" placeholder="Deck name" value="My deck" aria-label="Deck name">
+          <label for="deck-text" class="lbl">Deck list <small id="deck-check" class="mute" aria-live="polite"></small></label>
+          <div class="listbox">
+            <div id="deck-marks" class="marks" aria-hidden="true"></div>
+            <textarea id="deck-text" rows="16" spellcheck="false" placeholder="1 Sol Ring&#10;4 Lightning Bolt&#10;1 Command Tower (CMM) 420&#10;8 Elf Warrior | token: 1/1 green and white&#10;&#10;Sideboard&#10;2 Negate" aria-label="Deck list" aria-describedby="deck-issues"></textarea>
+          </div>
+          <ul id="deck-issues" class="issues" hidden></ul>
+          <div class="well-foot">
+            <label class="check"><input id="deck-sb" type="checkbox"> include the sideboard</label>
+            <div class="well-btns"><button id="deck-import" class="primary big">Load cards</button></div>
+          </div>
+        </section>
+        <div class="side-col">
+          <section class="card-panel" id="loading" aria-label="Loading cards">
+            <div class="ph"><span class="ht">Loading cards</span><span class="mute small">batches of 10</span></div>
+            <div class="bignum"><b id="load-ready">0</b><span class="ht" id="load-of">of 0 ready</span></div>
+            <div class="segs" id="load-segs"></div>
+            <ul class="batches" id="load-batches"><li class="mute">Paste a list and press Load cards.</li></ul>
+            <p class="mute small" id="load-cache"></p>
+          </section>
+          <section class="card-panel" id="quick" aria-label="Quick print">
+            <span class="ht">Quick print</span>
+            <div role="group" aria-label="Paper" class="seg2">
+              <button type="button" id="qp-letter" data-paper="letter" aria-pressed="true">Letter</button>
+              <button type="button" id="qp-a4" data-paper="a4" aria-pressed="false">A4</button>
+            </div>
+            <label class="check"><input id="qp-skip" type="checkbox"> <span id="qp-skip-t">Skip basic lands</span></label>
+            <button id="qp-pdf" class="go" type="button"><span><span class="ht">Make PDF</span><small>Official scans, cut marks, 63 × 88 mm</small></span><span class="ht qn" id="qp-sheets">0<small> sheets</small></span></button>
+          </section>
+          <aside class="card-panel ledger">
+            <span class="ht">Count</span>
+            <div id="ledger" class="ledger-lines"><span class="mute">Nothing yet.</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Art -->
+    <section class="view" id="v-source" hidden>
+      <header class="vhead"><p class="kicker">Art</p><h1>Where the art comes from</h1><p>For now every card prints its official Scryfall scan: the printing your list names, or the card's default printing.</p></header>
+      <div class="doors">
+        <div class="door on"><span class="glyph">❖</span><div><h3 class="ht">Official scans</h3><p>Ready now. Card data and images from Scryfall.</p></div></div>
+        <div class="door later"><span class="glyph">◆</span><div><h3 class="ht">Archive and Vault</h3><p>Pick art by set, or the priciest printing. Coming in a later step of the rebuild.</p></div></div>
+        <div class="door later"><span class="glyph">✦</span><div><h3 class="ht">Forge</h3><p>AI art from your own studio (bring your own GPU). Coming later.</p></div></div>
+      </div>
+    </section>
+
+    <!-- 3. Gallery -->
+    <section class="view" id="v-gallery" hidden>
+      <header class="vhead split">
+        <div><p class="kicker">Gallery</p><h1 id="g-title">Gallery</h1><p id="g-sub"></p></div>
+      </header>
+      <div id="empty" class="empty">Load a deck first: its cards show here as each batch lands.</div>
+      <div id="grid" class="wall"></div>
+    </section>
+
+    <!-- 4. Print -->
+    <section class="view" id="v-press" hidden>
+      <div class="press">
+        <section class="sheet-col" aria-label="Sheet preview">
+          <div class="sheet-head">
+            <div><p class="kicker" id="sheet-kicker">US Letter · actual size</p><h1 id="sheet-title">Sheet 1 of 1</h1></div>
+            <div class="row">
+              <button id="sheet-fit" class="ghost" type="button" aria-pressed="false">Fit to screen</button>
+              <button id="sheet-prev" class="ghost sq" type="button" aria-label="Previous sheet">‹</button>
+              <button id="sheet-next" class="ghost sq" type="button" aria-label="Next sheet">›</button>
+            </div>
+          </div>
+          <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+          <p class="sheet-cap mute small" id="sheet-cap"></p>
+        </section>
+        <div class="press-opts">
+          <section class="card-panel">
+            <div class="bignum"><b id="press-sheets">0</b><span class="ht" id="press-count">No cards yet</span></div>
+            <button id="p-pdf" class="primary big">Print sheets (PDF)</button>
+            <div class="dl"><button id="p-zip" class="ghost">PNG pictures (ZIP)</button></div>
+            <p class="mute small">Print at <b>100% / Actual size</b>, never Fit to page. Cards are 63 × 88 mm. Every card carries a small "PROXY" line: they are for playtesting only.</p>
+          </section>
+          <section class="card-panel">
+            <label>Paper<select id="p-paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label>
+            <label class="check"><input id="p-copies" type="checkbox" checked> print every copy in the list</label>
+            <label class="check"><input id="skip-basics" type="checkbox"> leave basic lands out of the PDF</label>
+          </section>
+          <details class="card-panel fold" id="layout-box">
+            <summary class="ht">Layout <small class="mute">size, margin, gap, bleed, cut lines</small></summary>
+            <div class="fold-body">
+              <label>Card size<select id="p-size"><option value="mtg">Real Magic card, 63 × 88 mm</option><option value="inch">2.5 × 3.5 in (63.5 × 88.9 mm)</option></select></label>
+              <label>Turn cards<select id="p-turn"><option value="auto">Whichever fits more</option><option value="never">Never: always upright</option><option value="always">Always lying down</option></select></label>
+              <div class="row"><div class="grow"><label for="p-margin">Margin (mm)</label><input id="p-margin" type="number" step="0.5" min="0" max="30" value="5"></div><div class="grow"><label for="p-gap">Gap between cards (mm)</label><input id="p-gap" type="number" step="0.5" min="0" max="20" value="0"></div></div>
+              <div class="row"><div class="grow"><label for="p-bleed">Bleed (mm)</label><input id="p-bleed" type="number" step="0.5" min="0" max="10" value="5"></div></div>
+              <label class="check"><input id="p-bleed-on" type="checkbox" checked> bleed: run each picture past its cut where it meets white space</label>
+              <label class="check"><input id="p-marks" type="checkbox" checked> cut lines</label>
+            </div>
+          </details>
+          <p class="mute small">Die press, two-sided printing, backs and the print-shop ZIP come in a later step of the rebuild.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot mute small">
+      Card data and images from <a href="https://scryfall.com" rel="noopener">Scryfall</a>. Proxy Forge is unofficial and is not approved or endorsed by Wizards of the Coast.
+      Proxies are for personal playtesting only: not for sale. Everything you make stays in this browser.
+    </footer>
+  </main>
+</div>
+
+<div id="dock" hidden><div class="bar"><i id="bar"></i></div><span id="dock-msg"></span><button id="cancel" class="ghost">Cancel</button></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
